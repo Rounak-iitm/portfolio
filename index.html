@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rounak Gupta — AI/ML &amp; Data Engineering</title>
+<meta name="description" content="Rounak Gupta — AI/ML and Data Engineering specialist. Streaming pipelines, LLM/VLM serving, data lake systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bp-bg: #0A0F1A;
+    --bp-bg-deep: #0E1524;
+    --bp-ink: #3E5C82;
+    --bp-ink-strong: #E9EFF9;
+    --bp-line: #263A56;
+    --bp-line-soft: #18243B;
+    --bp-panel: #111A2B;
+    --bp-navy: #DCE6F5;
+    --bp-signal: #FF9466;
+    --bp-signal-soft: rgba(255,148,102,0.14);
+    --bp-teal: #57D9C9;
+    --bp-text-soft: #8CA0BE;
+    --bp-grid-line: rgba(87,124,178,0.14);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bp-bg);
+    color: var(--bp-ink-strong);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    background-image:
+      linear-gradient(var(--bp-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  a{ color: inherit; }
+  ::selection{ background: var(--bp-signal); color: var(--bp-bg); }
+
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bp-teal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before{
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--bp-signal);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--bp-signal-soft);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,15,26,0.82);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bp-line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 64px;
+  }
+  .brand{
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--bp-ink-strong);
+  }
+  .brand span{ color: var(--bp-signal); }
+  nav ul{
+    list-style:none; display:flex; gap: 28px;
+  }
+  nav ul li + li{ margin-left: 0; }
+  nav a{
+    text-decoration:none;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bp-ink-strong);
+    opacity: 0.6;
+    transition: opacity .2s;
+  }
+  nav a:hover{ opacity: 1; }
+  .nav-links{ display:flex; }
+  @media (max-width: 720px){ .nav-links{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding: 96px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 860px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  .role-tag{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--bp-teal);
+    border: 1px solid var(--bp-line);
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 18px;
+    letter-spacing: 0.04em;
+  }
+
+  h1.name{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.02;
+    color: var(--bp-navy);
+    letter-spacing: -0.01em;
+  }
+  h1.name em{
+    font-style: normal;
+    color: var(--bp-signal);
+  }
+
+  .hero-desc{
+    margin-top: 20px;
+    max-width: 480px;
+    font-size: 16.5px;
+    color: var(--bp-text-soft);
+  }
+
+  .hero-cta{
+    margin-top: 30px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--bp-line);
+    color: var(--bp-ink-strong);
+    transition: transform .15s, background .15s, color .15s, border-color .15s;
+  }
+  .btn.solid{ background: var(--bp-signal); color: #0A0F1A; border-color: var(--bp-signal); font-weight: 600; }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn.solid:hover{ background: var(--bp-teal); border-color: var(--bp-teal); }
+  .btn:not(.solid):hover{ background: var(--bp-panel); border-color: var(--bp-teal); }
+
+  /* signature: pipeline schematic */
+  .schematic{
+    background: var(--bp-panel);
+    border: 1px solid var(--bp-line);
+    padding: 26px 20px 20px;
+    position: relative;
+  }
+  .schematic-label{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--bp-teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  svg#pipeline{ width: 100%; height: auto; display:block; }
+  .flow-line{
+    fill: none;
+    stroke: var(--bp-line);
+    stroke-width: 1.5;
+  }
+  .flow-node rect{
+    fill: var(--bp-panel);
+    stroke: var(--bp-navy);
+    stroke-width: 1.4;
+  }
+  .flow-node text{
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    fill: var(--bp-ink-strong);
+  }
+  .flow-node .sub{ fill: var(--bp-text-soft); font-size: 8px; }
+  .packet{
+    fill: var(--bp-signal);
+  }
+  .packet-anim{
+    offset-rotate: 0deg;
+    animation: travel 5.5s linear infinite;
+  }
+  @keyframes travel{
+    from{ offset-distance: 0%; opacity: 0; }
+    5%{ opacity: 1; }
+    92%{ opacity: 1; }
+    to{ offset-distance: 100%; opacity: 0; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 68px 0; }
+  .section-head{
+    display:flex; align-items:baseline; gap: 14px;
+    margin-bottom: 34px;
+    border-bottom: 1px solid var(--bp-line);
+    padding-bottom: 14px;
+  }
+  .section-head .num{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--bp-signal);
+  }
+  .section-head h2{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 26px;
+    color: var(--bp-navy);
+  }
+
+  /* ---------- SPEC SHEET (about) ---------- */
+  .spec-sheet{
+    background: var(--bp-panel);
+    border: 1px solid var(--bp-line);
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 720px){ .spec-sheet{ grid-template-columns: 1fr; } }
+  .spec-field{
+    padding: 20px 24px;
+    border-right: 1px solid var(--bp-line-soft);
+    border-bottom: 1px solid var(--bp-line-soft);
+  }
+  .spec-field:nth-child(2n){ border-right: none; }
+  .spec-field .k{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bp-teal);
+    margin-bottom: 6px;
+  }
+  .spec-field .v{ font-size: 15px; color: var(--bp-ink-strong); }
+  .spec-field .v small{ color: var(--bp-text-soft); display:block; font-size: 12.5px; margin-top: 2px; }
+
+  /* ---------- REVISION LOG (experience) ---------- */
+  .rev-table{ width: 100%; border-collapse: collapse; background: var(--bp-panel); border: 1px solid var(--bp-line); }
+  .rev-table thead th{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bp-teal);
+    text-align: left;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--bp-line);
+    background: var(--bp-bg-deep);
+  }
+  .rev-table td{
+    padding: 18px;
+    border-bottom: 1px solid var(--bp-line-soft);
+    vertical-align: top;
+    font-size: 14.5px;
+  }
+  .rev-table tr:last-child td{ border-bottom: none; }
+  .rev-id{ font-family: var(--font-mono); color: var(--bp-signal); font-weight: 600; white-space: nowrap; }
+  .rev-date{ font-family: var(--font-mono); font-size: 12.5px; color: #6B84A8; white-space: nowrap; }
+  .rev-role{ font-family: var(--font-display); font-weight: 600; color: var(--bp-navy); font-size: 15.5px; }
+  .rev-org{ font-size: 12.5px; color: var(--bp-text-soft); margin-bottom: 8px; }
+  .rev-notes{ list-style:none; }
+  .rev-notes li{ padding-left: 14px; position:relative; margin-bottom: 5px; color: var(--bp-text-soft); }
+  .rev-notes li::before{ content:'—'; position:absolute; left:0; color: var(--bp-line); }
+
+  /* ---------- PROJECT CARDS ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 720px){ .proj-grid{ grid-template-columns: 1fr; } }
+  .proj-card{
+    background: var(--bp-panel);
+    border: 1px solid var(--bp-line);
+    padding: 22px;
+    transition: border-color .2s, transform .2s;
+    display:flex; flex-direction:column; gap: 10px;
+  }
+  .proj-card:hover{ border-color: var(--bp-signal); transform: translateY(-3px); }
+  .proj-icon{ width: 34px; height: 34px; }
+  .proj-icon path, .proj-icon circle, .proj-icon rect{ stroke: var(--bp-teal); }
+  .proj-card h3{
+    font-family: var(--font-display);
+    font-size: 17px;
+    color: var(--bp-navy);
+    font-weight: 600;
+  }
+  .proj-card a.title-link{ text-decoration:none; }
+  .proj-card a.title-link:hover h3{ color: var(--bp-signal); }
+  .proj-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+  .proj-tags span{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--bp-teal);
+    border: 1px solid var(--bp-line);
+    padding: 2px 8px;
+  }
+  .proj-card p{ font-size: 13.8px; color: var(--bp-text-soft); }
+
+  /* ---------- SYSTEMS (skills) ---------- */
+  .sys-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 860px){ .sys-grid{ grid-template-columns: 1fr; } }
+  .sys-panel{
+    background: var(--bp-panel);
+    border: 1px solid var(--bp-line);
+    padding: 20px;
+  }
+  .sys-panel .k{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bp-signal);
+    margin-bottom: 12px;
+    display:block;
+  }
+  .sys-panel ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .sys-panel li{
+    font-size: 14px;
+    color: var(--bp-ink-strong);
+    display:flex; align-items:center; gap: 8px;
+  }
+  .sys-panel li::before{
+    content:'';
+    width:5px; height:5px;
+    background: var(--bp-line);
+    display:inline-block;
+  }
+
+  /* ---------- ACHIEVEMENT PLAQUE ---------- */
+  .plaque{
+    background: var(--bp-panel);
+    color: var(--bp-ink-strong);
+    padding: 26px 28px;
+    display:flex; align-items:center; gap: 22px;
+    border: 1px solid var(--bp-line);
+    border-left: 3px solid var(--bp-signal);
+  }
+  .plaque .medal{
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--bp-signal);
+    border: 1.5px solid var(--bp-signal);
+    width: 58px; height: 58px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink: 0;
+  }
+  .plaque h4{ font-family: var(--font-display); font-size: 16.5px; margin-bottom: 4px; }
+  .plaque p{ font-size: 13px; color: var(--bp-text-soft); }
+
+  /* ---------- TITLE BLOCK (footer/contact) ---------- */
+  footer{ padding: 70px 0 40px; }
+  .title-block{
+    background: var(--bp-panel);
+    border: 1.5px solid var(--bp-line);
+  }
+  .tb-top{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    border-bottom: 1.5px solid var(--bp-line);
+  }
+  @media (max-width: 720px){ .tb-top{ grid-template-columns: 1fr; } }
+  .tb-cell{
+    padding: 22px 24px;
+    border-right: 1px solid var(--bp-line);
+  }
+  .tb-cell:last-child{ border-right: none; }
+  .tb-cell .k{
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bp-teal);
+    margin-bottom: 8px;
+  }
+  .tb-cell .v{ font-family: var(--font-display); font-size: 16px; color: var(--bp-navy); }
+  .tb-cell a.v{ text-decoration:none; }
+  .tb-cell a.v:hover{ color: var(--bp-signal); }
+  .tb-bottom{
+    display:flex; justify-content: space-between; align-items:center;
+    padding: 14px 24px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--bp-text-soft);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tb-bottom .sig{ color: var(--bp-signal); }
+
+  .skip-link{
+    position:absolute; left:-999px; top:auto;
+  }
+  .skip-link:focus{
+    left: 12px; top: 12px; z-index: 100;
+    background: var(--bp-navy); color:#fff; padding: 8px 14px;
+  }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--bp-signal);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">ROUNAK<span>_</span>GUPTA.SYS</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="role-tag">STATUS: ACTIVELY BUILDING</div>
+        <h1 class="name">Rounak Gupta<br>AI/ML &amp; <em>Data&nbsp;Infra</em></h1>
+        <p class="hero-desc">
+          I design and ship the systems that move data from raw stream to served model —
+          Kafka to Flink to Spark, model-serving to production. Currently at the intersection
+          of distributed data engineering and LLM/VLM deployment.
+        </p>
+        <div class="hero-cta">
+          <a class="btn solid" href="mailto:rounakgupta119@gmail.com">Email me</a>
+          <a class="btn" href="https://in.linkedin.com/in/rounak-gupta-a15380289" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Rounak-iitm" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="schematic">
+        <div class="schematic-label">// live data path — ingest to serve</div>
+        <svg id="pipeline" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of a data pipeline flowing from ingest through streaming, transform, storage, to model serving">
+          <path id="path1" class="flow-line" d="M60,40 L60,110"></path>
+          <path id="path2" class="flow-line" d="M60,150 L60,220"></path>
+          <path class="flow-line" d="M100,80 L260,80"></path>
+          <path id="path3" class="flow-line" d="M300,80 L300,150"></path>
+          <path class="flow-line" d="M100,180 L260,180"></path>
+          <path id="path4" class="flow-line" d="M300,190 L300,255"></path>
+          <path class="flow-line" d="M100,255 L260,255"></path>
+
+          <g class="flow-node"><rect x="10" y="20" width="100" height="40"/><text x="20" y="35">INGEST</text><text class="sub" x="20" y="48">kafka</text></g>
+          <g class="flow-node"><rect x="10" y="110" width="100" height="40"/><text x="20" y="125">STREAM</text><text class="sub" x="20" y="138">pyflink</text></g>
+          <g class="flow-node"><rect x="10" y="220" width="100" height="40"/><text x="20" y="235">BATCH</text><text class="sub" x="20" y="248">pyspark</text></g>
+
+          <g class="flow-node"><rect x="255" y="60" width="90" height="40"/><text x="264" y="75">LAKE</text><text class="sub" x="264" y="88">paimon</text></g>
+          <g class="flow-node"><rect x="255" y="160" width="90" height="40"/><text x="264" y="175">ZENML</text><text class="sub" x="264" y="188">orchestrate</text></g>
+          <g class="flow-node"><rect x="255" y="235" width="90" height="40"/><text x="264" y="250">SERVE</text><text class="sub" x="264" y="263">llm / vlm</text></g>
+
+          <circle class="packet packet-anim" r="3" style="offset-path: path('M60,40 L60,110');"/>
+          <circle class="packet packet-anim" r="3" style="offset-path: path('M100,80 L260,80'); animation-delay: 0.6s;"/>
+          <circle class="packet packet-anim" r="3" style="offset-path: path('M60,150 L60,220'); animation-delay: 1.8s;"/>
+          <circle class="packet packet-anim" r="3" style="offset-path: path('M100,180 L260,180'); animation-delay: 2.4s;"/>
+          <circle class="packet packet-anim" r="3" style="offset-path: path('M300,80 L300,150'); animation-delay: 1.2s;"/>
+          <circle class="packet packet-anim" r="3" style="offset-path: path('M300,190 L300,255'); animation-delay: 3s;"/>
+          <circle class="packet packet-anim" r="3" style="offset-path: path('M100,255 L260,255'); animation-delay: 3.6s;"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><span class="num">01</span><h2>System Spec</h2></div>
+      <div class="spec-sheet">
+        <div class="spec-field">
+          <div class="k">Current Role</div>
+          <div class="v">Junior AI/ML &amp; Data Engineering Analyst<small>9Envoy Tech · Jan 2026 – Jun 2026</small></div>
+        </div>
+        <div class="spec-field">
+          <div class="k">Education</div>
+          <div class="v">B.Tech (Hons.) CSE — AI, CSVTU<small>BS Data Science &amp; Applications, IIT Madras</small></div>
+        </div>
+        <div class="spec-field">
+          <div class="k">Core Focus</div>
+          <div class="v">Distributed data stacks, LLM/VLM inference<small>Streaming, orchestration, model serving</small></div>
+        </div>
+        <div class="spec-field">
+          <div class="k">Based In</div>
+          <div class="v">Bhilai, India<small>Open to remote &amp; relocation for the right systems problem</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><span class="num">02</span><h2>Revision Log</h2></div>
+      <table class="rev-table">
+        <thead>
+          <tr><th style="width:70px">Rev</th><th style="width:130px">Date</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rev-id">R02</td>
+            <td class="rev-date">2026<br>Jan – Jun</td>
+            <td>
+              <div class="rev-role">Junior AI/ML &amp; Data Engineering Analyst</div>
+              <div class="rev-org">9Envoy Tech</div>
+              <ul class="rev-notes">
+                <li>Built reproducible ML and enterprise data pipelines with ZenML for experiment tracking, orchestration, and deployment.</li>
+                <li>Deployed and optimized model-serving infrastructure for LLMs and VLMs in secure Linux environments.</li>
+                <li>Engineered distributed ETL with Apache Spark and low-latency stream processing in Apache Flink.</li>
+                <li>Configured Apache Paimon data lake storage, cutting query latency and file-management overhead.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="rev-id">R01</td>
+            <td class="rev-date">2025<br>May – Jul</td>
+            <td>
+              <div class="rev-role">Research Intern</div>
+              <div class="rev-org">IIIT Agartala</div>
+              <ul class="rev-notes">
+                <li>Developed predictive AI/ML models for 5G and Beyond-5G wireless communication networks.</li>
+                <li>Ran statistical evaluation and model tuning; work rated "Excellent" on review.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><span class="num">03</span><h2>Builds</h2></div>
+      <div class="proj-grid">
+
+        <div class="proj-card">
+          <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><circle cx="8" cy="8" r="4"/><circle cx="26" cy="26" r="4"/><path d="M11 10 L23 24"/></svg>
+          <h3>Local Log Anomaly Pipeline</h3>
+          <div class="proj-tags"><span>Kafka</span><span>PyFlink</span><span>PySpark</span><span>Docker</span></div>
+          <p>End-to-end streaming pipeline generating server logs across partitioned Kafka clusters, with real-time rule-based anomaly detection in PyFlink for 500+ error and high-latency events.</p>
+        </div>
+
+        <div class="proj-card">
+          <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><rect x="6" y="6" width="22" height="16" rx="1"/><path d="M6 26 L28 26"/></svg>
+          <h3>Automated Invoice Parsing &amp; Khata Engine</h3>
+          <div class="proj-tags"><span>Donut VLM</span><span>Transformers</span><span>Pandas</span></div>
+          <p>Donut Vision-Decoder pipeline extracting structured fields from irregular receipts, with recursive CORD JSON parsing, a fallback text engine, and automated chronological ledger logging.</p>
+        </div>
+
+        <div class="proj-card">
+          <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><rect x="6" y="18" width="5" height="10"/><rect x="14" y="10" width="5" height="18"/><rect x="22" y="4" width="5" height="24"/></svg>
+          <h3>Dataset Analysis → PPT Automation Engine</h3>
+          <div class="proj-tags"><span>Python</span><span>Pandas</span><span>python-pptx</span></div>
+          <p>Validation pipeline that ingests tabular data, flags statistical patterns and anomalies, and programmatically generates professional PowerPoint reports.</p>
+        </div>
+
+        <div class="proj-card">
+          <a class="title-link" href="https://github.com/Rounak-iitm/Auto_mL_model_" target="_blank" rel="noopener">
+            <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><path d="M17 4 L28 10 L28 22 L17 28 L6 22 L6 10 Z"/><circle cx="17" cy="16" r="4"/></svg>
+            <h3>AutoML Model ↗</h3>
+          </a>
+          <div class="proj-tags"><span>Python</span><span>Streamlit</span></div>
+          <p>Streamlit AutoML app — upload a dataset and it handles preprocessing, model selection, and training end-to-end.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="section-head"><span class="num">04</span><h2>Stack</h2></div>
+      <div class="sys-grid">
+        <div class="sys-panel">
+          <span class="k">Model Serving &amp; AI</span>
+          <ul>
+            <li>PyTorch, TensorFlow</li>
+            <li>Hugging Face Transformers</li>
+            <li>LangChain</li>
+            <li>ZenML · MLflow</li>
+          </ul>
+        </div>
+        <div class="sys-panel">
+          <span class="k">Data Engineering</span>
+          <ul>
+            <li>Apache Spark</li>
+            <li>Apache Kafka</li>
+            <li>Apache Flink</li>
+            <li>Apache Paimon</li>
+          </ul>
+        </div>
+        <div class="sys-panel">
+          <span class="k">Languages &amp; Tools</span>
+          <ul>
+            <li>Python · SQL · R</li>
+            <li>Docker</li>
+            <li>Linux Shell · Git</li>
+            <li>Pandas · NumPy</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="plaque" style="margin-top:18px;">
+        <div class="medal">01</div>
+        <div>
+          <h4>Robo Rumble — 1st Place</h4>
+          <p>Inaugural champion of the robotics competition jointly organized by IIT Kanpur &amp; IIT Madras.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-head"><span class="num">05</span><h2>Contact</h2></div>
+    <div class="title-block">
+      <div class="tb-top">
+        <div class="tb-cell">
+          <div class="k">Drawn by</div>
+          <a class="v" href="mailto:rounakgupta119@gmail.com">rounakgupta119@gmail.com</a>
+        </div>
+        <div class="tb-cell">
+          <div class="k">LinkedIn</div>
+          <a class="v" href="https://in.linkedin.com/in/rounak-gupta-a15380289" target="_blank" rel="noopener">rounak-gupta</a>
+        </div>
+        <div class="tb-cell">
+          <div class="k">GitHub</div>
+          <a class="v" href="https://github.com/Rounak-iitm" target="_blank" rel="noopener">Rounak-iitm</a>
+        </div>
+      </div>
+      <div class="tb-bottom">
+        <span>SHEET 01/01 · SCALE N.T.S. · BHILAI, IN</span>
+        <span class="sig">STATUS: OPEN TO WORK</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
