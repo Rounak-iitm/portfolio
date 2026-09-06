@@ -463,8 +463,9 @@
         <h1 class="name">Rounak Gupta<br>AI/ML &amp; <em>Data&nbsp;Infra</em></h1>
         <p class="hero-desc">
           I design and ship the systems that move data from raw stream to served model —
-          Kafka to Flink to Spark, model-serving to production. Currently at the intersection
-          of distributed data engineering and LLM/VLM deployment.
+          Kafka to Flink to Spark, model-serving to production, and agents that heal their
+          own pipelines. Currently at the intersection of distributed data engineering,
+          LLM/VLM fine-tuning &amp; deployment, and agent orchestration.
         </p>
         <div class="hero-cta">
           <a class="btn solid" href="mailto:rounakgupta119@gmail.com">Email me</a>
@@ -514,11 +515,11 @@
         </div>
         <div class="spec-field">
           <div class="k">Education</div>
-          <div class="v">B.Tech (Hons.) CSE — AI, CSVTU<small>BS Data Science &amp; Applications, IIT Madras</small></div>
+          <div class="v">B.Tech (Hons.) CSE — AI, CSVTU<small>BS Data Science &amp; Applications, IIT Madras · KVPY Scholar</small></div>
         </div>
         <div class="spec-field">
           <div class="k">Core Focus</div>
-          <div class="v">Distributed data stacks, LLM/VLM inference<small>Streaming, orchestration, model serving</small></div>
+          <div class="v">Distributed data stacks, LLM/VLM fine-tuning &amp; serving<small>Streaming, orchestration, agentic workflows</small></div>
         </div>
         <div class="spec-field">
           <div class="k">Based In</div>
@@ -573,6 +574,65 @@
       <div class="proj-grid">
 
         <div class="proj-card">
+          <a class="title-link" href="https://github.com/Rounak-iitm/show2FLow" target="_blank" rel="noopener">
+            <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><path d="M6 17 A11 11 0 0 1 28 17" stroke-width="2"/><path d="M28 17 A11 11 0 0 1 6 17" stroke-width="2"/><path d="M23 11 L28 17 L22 19" stroke-width="2"/><path d="M11 23 L6 17 L12 15" stroke-width="2"/></svg>
+            <h3>Show2Flow ↗</h3>
+          </a>
+          <div class="proj-tags"><span>MCP</span><span>Pydantic</span><span>Python</span></div>
+          <p>Backend tool-orchestration engine turning brittle, deterministic automation pipelines into semantic, self-healing agent workflows — async validation states plus runtime healing handlers that recover a workflow when a target app's UI layout changes.</p>
+        </div>
+
+        <div class="proj-card">
+          <a class="title-link" href="https://github.com/Rounak-iitm/-custom-OSS-gateway-solution" target="_blank" rel="noopener">
+            <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><circle cx="8" cy="17" r="4"/><circle cx="26" cy="8" r="4"/><circle cx="26" cy="26" r="4"/><path d="M11.5 15 L22.5 9.5"/><path d="M11.5 19 L22.5 24.5"/></svg>
+            <h3>LLM Cost &amp; Routing Gateway ↗</h3>
+          </a>
+          <div class="proj-tags"><span>FastAPI</span><span>Pydantic</span><span>OpenAI-compatible</span></div>
+          <p>Lightweight, OpenAI-compatible API gateway that jointly optimizes cost, latency, and quality — heuristic complexity routing across providers, multi-provider failover on rate limits/5xx, and structured append-only cost logging.</p>
+        </div>
+
+        <div class="proj-card">
+          <a class="title-link" href="https://github.com/Rounak-iitm/indian-receipt_pipline" target="_blank" rel="noopener">
+            <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><rect x="8" y="4" width="18" height="26" rx="1"/><path d="M12 11 L22 11"/><path d="M12 16 L22 16"/><path d="M12 21 L18 21"/></svg>
+            <h3>Indian Receipt &amp; Invoice AI ↗</h3>
+          </a>
+          <div class="proj-tags"><span>Qwen2.5-1.5B</span><span>QLoRA</span><span>Streamlit</span></div>
+          <p>OCR → fine-tuned small-language-model → structured-JSON extraction pipeline for Indian receipts, trained on a 10K-record synthetic dataset and quantized to 4-bit/GGUF for local inference on a 4GB-VRAM GPU.</p>
+        </div>
+
+        <div class="proj-card">
+          <a class="title-link" href="https://github.com/Rounak-iitm/calibrated_extract" target="_blank" rel="noopener">
+            <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="12"/><circle cx="17" cy="17" r="6"/><path d="M17 5 L17 1"/><path d="M17 33 L17 29"/></svg>
+            <h3>calibrated_extract ↗</h3>
+          </a>
+          <div class="proj-tags"><span>Conformal Prediction</span><span>RAPS</span><span>Python</span></div>
+          <p>Adds statistically calibrated, distribution-free confidence to any structured-document extractor via split conformal prediction — numeric intervals, RAPS prediction sets for categories, and an evidence-based flag-for-review rule.</p>
+        </div>
+
+        <div class="proj-card">
+          <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><path d="M6 22 Q10 6 17 6 Q24 6 28 22" stroke-width="2"/><circle cx="17" cy="6" r="2.5"/><circle cx="6" cy="22" r="2.5"/><circle cx="28" cy="22" r="2.5"/></svg>
+          <h3>fine-tune_lora_SLM</h3>
+          <div class="proj-tags"><span>QLoRA</span><span>PEFT</span><span>Transformers</span></div>
+          <p>Reusable QLoRA/PEFT fine-tuning pipeline for small language models on consumer GPUs, extracted from the fine-tuning stage of the Indian Receipt &amp; Invoice AI project.</p>
+        </div>
+
+        <div class="proj-card">
+          <a class="title-link" href="https://github.com/Rounak-iitm/recods_bills_analys" target="_blank" rel="noopener">
+            <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><rect x="6" y="6" width="22" height="16" rx="1"/><path d="M6 26 L28 26"/></svg>
+            <h3>My Khata — Receipt Manager ↗</h3>
+          </a>
+          <div class="proj-tags"><span>Donut VLM</span><span>Transformers</span><span>Pandas</span></div>
+          <p>Offline expense tracker: a fine-tuned Donut Vision-Decoder model turns photographed Indian bills into a structured local ledger, with regex fallback parsing, auto-categorization, and a CLI for batch scanning and spending analytics.</p>
+        </div>
+
+        <div class="proj-card">
+          <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><rect x="4" y="6" width="10" height="22" rx="1"/><rect x="20" y="6" width="10" height="22" rx="1"/><path d="M14 12 L20 12" stroke-dasharray="2 2"/><path d="M14 22 L20 22" stroke-dasharray="2 2"/></svg>
+          <h3>doc-ingestion-lib</h3>
+          <div class="proj-tags"><span>Unstructured.io</span><span>Polars</span><span>Surya OCR</span></div>
+          <p>Open-source Python library combining Unstructured.io partitioning with Surya OCR (Tesseract fallback) and Polars, turning arbitrary input documents into clean documents.parquet / tables.parquet outputs.</p>
+        </div>
+
+        <div class="proj-card">
           <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><circle cx="8" cy="8" r="4"/><circle cx="26" cy="26" r="4"/><path d="M11 10 L23 24"/></svg>
           <h3>Local Log Anomaly Pipeline</h3>
           <div class="proj-tags"><span>Kafka</span><span>PyFlink</span><span>PySpark</span><span>Docker</span></div>
@@ -580,10 +640,19 @@
         </div>
 
         <div class="proj-card">
-          <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><rect x="6" y="6" width="22" height="16" rx="1"/><path d="M6 26 L28 26"/></svg>
-          <h3>Automated Invoice Parsing &amp; Khata Engine</h3>
-          <div class="proj-tags"><span>Donut VLM</span><span>Transformers</span><span>Pandas</span></div>
-          <p>Donut Vision-Decoder pipeline extracting structured fields from irregular receipts, with recursive CORD JSON parsing, a fallback text engine, and automated chronological ledger logging.</p>
+          <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><path d="M4 26 L10 14 L16 20 L22 8 L30 26 Z"/></svg>
+          <h3>FinanceDatabase Representation Audit</h3>
+          <div class="proj-tags"><span>Pandas</span><span>Statistics</span><span>Research</span></div>
+          <p>Empirical cross-country research paper auditing 90,187 FinanceDatabase metadata rows against World Bank reference distributions, backed by Pearson/Spearman correlation, MAE, and RMSE error-validation modules.</p>
+        </div>
+
+        <div class="proj-card">
+          <a class="title-link" href="https://github.com/Rounak-iitm/furit_dectector" target="_blank" rel="noopener">
+            <svg class="proj-icon" viewBox="0 0 34 34" fill="none"><circle cx="14" cy="19" r="9"/><path d="M14 10 Q16 4 22 6"/></svg>
+            <h3>Fruit Detection &amp; Color Analysis ↗</h3>
+          </a>
+          <div class="proj-tags"><span>TensorFlow</span><span>MobileNetV2</span><span>OpenCV</span></div>
+          <p>Image and real-time webcam fruit classification pipeline on a pretrained MobileNetV2 with dynamic HSV segmentation to separate fruit from background, plus automated JSON output with mask visualizations.</p>
         </div>
 
         <div class="proj-card">
@@ -616,6 +685,7 @@
             <li>PyTorch, TensorFlow</li>
             <li>Hugging Face Transformers</li>
             <li>LangChain</li>
+            <li>QLoRA / PEFT fine-tuning</li>
             <li>ZenML · MLflow</li>
           </ul>
         </div>
@@ -626,13 +696,15 @@
             <li>Apache Kafka</li>
             <li>Apache Flink</li>
             <li>Apache Paimon</li>
+            <li>Polars</li>
           </ul>
         </div>
         <div class="sys-panel">
           <span class="k">Languages &amp; Tools</span>
           <ul>
             <li>Python · SQL · R</li>
-            <li>Docker</li>
+            <li>Docker · FastAPI</li>
+            <li>Model Context Protocol (MCP)</li>
             <li>Linux Shell · Git</li>
             <li>Pandas · NumPy</li>
           </ul>
